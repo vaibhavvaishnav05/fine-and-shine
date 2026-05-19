@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #111111;
+  --beige: #e8dccb;
+  --walnut: #6b4f3a;
+  --cream: #faf9f6;
+  --gold: #c8a96b;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-feature-settings: 'kern', 'liga', 'calt';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ------------------------------ SELECTION ------------------------------ */
+::selection {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* ----------------------------- SCROLLBAR ------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--walnut);
+  border-radius: 999px;
+  border: 2px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
+}
+
+@layer components {
+  /* Section width container */
+  .container-luxe {
+    @apply mx-auto w-full max-w-container px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Eyebrow / kicker label */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-medium uppercase tracking-luxe text-walnut;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-gold;
+  }
+
+  /* Display heading baseline */
+  .heading {
+    @apply font-display font-medium leading-[1.06] tracking-[-0.01em];
+  }
+
+  /* Primary luxury button */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full
+      bg-ink px-7 py-3.5 text-sm font-medium tracking-wide text-cream
+      transition-all duration-500 ease-luxe hover:shadow-luxe;
+  }
+
+  /* Gold outline button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-gold/70
+      bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-ink
+      transition-all duration-500 ease-luxe hover:border-gold hover:bg-gold/10;
+  }
+
+  /* WhatsApp green button */
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-[#1f8a45]
+      px-7 py-3.5 text-sm font-medium tracking-wide text-white
+      transition-all duration-500 ease-luxe hover:bg-[#176e36];
+  }
+
+  /* Glass surface */
+  .glass {
+    @apply border border-white/15 bg-white/10 backdrop-blur-xl;
+  }
+
+  /* Hairline divider used across sections */
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-walnut/25 to-transparent;
+  }
+}
+
+@layer utilities {
+  /* Subtle grain texture overlay */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Text balance for headings */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animated gradient text shimmer for the brand mark */
+  .gold-text {
+    background: linear-gradient(100deg, #c8a96b 0%, #f0e2c4 45%, #c8a96b 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
